@@ -1,0 +1,18 @@
+{
+  "commander": "orchestrator",
+  "domains": [
+    {"id": "commerce-ops", "status": "active"},
+    {"id": "owned-brand", "status": "active"}
+  ],
+  "agents": [
+    {"id": "orchestrator", "status": "active"},
+    {"id": "finance", "status": "active"},
+    {"id": "marketing", "status": "active"},
+    {"id": "research", "status": "active"},
+    {"id": "operations", "status": "active"},
+    {"id": "automation", "status": "active"},
+    {"id": "risk", "status": "active"},
+    {"id": "communications", "status": "active"},
+    {"id": "knowledge", "status": "active"}
+  ]
+}

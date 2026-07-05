@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PrimeKit Normalized Fact",
+  "type": "object",
+  "required": [
+    "fact_id",
+    "domain_id",
+    "entity_type",
+    "entity_id",
+    "metric",
+    "value",
+    "observed_at",
+    "source_path",
+    "source_type",
+    "source_priority",
+    "freshness_status",
+    "is_assumption",
+    "confidence"
+  ],
+  "properties": {
+    "fact_id": {"type": "string", "minLength": 1},
+    "domain_id": {"type": "string", "minLength": 1},
+    "marketplace": {"type": ["string", "null"]},
+    "entity_type": {"type": "string", "minLength": 1},
+    "entity_id": {"type": "string", "minLength": 1},
+    "metric": {"type": "string", "minLength": 1},
+    "value": {},
+    "unit": {"type": ["string", "null"]},
+    "valid_from": {"type": ["string", "null"]},
+    "valid_to": {"type": ["string", "null"]},
+    "observed_at": {"type": "string", "minLength": 1},
+    "source_path": {"type": "string", "minLength": 1},
+    "source_type": {
+      "enum": [
+        "direct-message",
+        "structured-report",
+        "decision",
+        "memory",
+        "historical",
+        "external-public",
+        "assumption"
+      ]
+    },
+    "source_priority": {"type": "integer", "minimum": 1, "maximum": 6},
+    "freshness_status": {"enum": ["fresh", "stale", "unknown", "conflicted"]},
+    "is_assumption": {"type": "boolean"},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "notes": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}
+

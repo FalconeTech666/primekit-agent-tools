@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "default_specialist_model": "gpt-5.4-mini",
+  "max_parallel_agents": 3,
+  "max_council_agents": 3,
+  "minimum_confidence_for_synthesis": 0.7,
+  "budgets": {
+    "single_context_chars": 6000,
+    "single_output_chars": 2500,
+    "council_context_chars_per_agent": 4000,
+    "council_output_chars_per_agent": 1600,
+    "prime_synthesis_chars": 3000
+  }
+}
+

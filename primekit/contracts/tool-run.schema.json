@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PrimeKit Tool Run",
+  "type": "object",
+  "required": [
+    "run_id",
+    "tool_id",
+    "tool_version",
+    "started_at",
+    "finished_at",
+    "status",
+    "inputs",
+    "outputs",
+    "external_action_taken"
+  ],
+  "properties": {
+    "run_id": {"type": "string", "minLength": 1},
+    "tool_id": {"type": "string", "minLength": 1},
+    "tool_version": {"type": "string", "minLength": 1},
+    "started_at": {"type": "string", "minLength": 1},
+    "finished_at": {"type": "string", "minLength": 1},
+    "status": {"enum": ["completed", "warning", "failed", "needs-data"]},
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": {"type": "string"},
+          "sha256": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": {"type": "string"},
+          "sha256": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "input_characters": {"type": "integer", "minimum": 0},
+    "output_characters": {"type": "integer", "minimum": 0},
+    "compression_ratio": {"type": ["number", "null"], "minimum": 0},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "errors": {"type": "array", "items": {"type": "string"}},
+    "external_action_taken": {"const": false}
+  },
+  "additionalProperties": false
+}
+

@@ -1,0 +1,330 @@
+{
+  "project": "primekit",
+  "version": "0.3.2",
+  "updated_at": "2026-06-16",
+  "items": [
+    {
+      "id": "PK-001",
+      "status": "done",
+      "title": "Common CLI and audit journal",
+      "wave": 1,
+      "priority": "P1",
+      "owner_agent": "automation",
+      "complexity": 2,
+      "dependencies": [],
+      "outputs": ["primekit CLI", "runtime/runs.jsonl", "SHA-256 manifest"],
+      "acceptance": [
+        "Every run has timestamps, input/output hashes and status",
+        "No external action is available",
+        "Tests cover success and failure paths"
+      ]
+    },
+    {
+      "id": "PK-002",
+      "status": "done",
+      "title": "Economics and weekly JSON adapters",
+      "wave": 1,
+      "priority": "P1",
+      "owner_agent": "automation",
+      "complexity": 2,
+      "dependencies": ["PK-001"],
+      "outputs": ["normalized-facts.ndjson"],
+      "acceptance": [
+        "Reads economics-master.json and weekly analysis.json",
+        "Preserves source path, date, domain and marketplace",
+        "Does not modify source files"
+      ]
+    },
+    {
+      "id": "PK-003",
+      "status": "done",
+      "title": "Margin Guardrail and Scenario Engine",
+      "wave": 1,
+      "priority": "P1",
+      "owner_agent": "finance",
+      "complexity": 3,
+      "dependencies": ["PK-002"],
+      "outputs": ["margin-guardrails.json", "margin-guardrails.md"],
+      "acceptance": [
+        "Calculates 7% floor and 20% target",
+        "Shows break-even ACoS and max CPC when CVR is available",
+        "Flags stale or missing inputs instead of guessing",
+        "Matches existing economics master on test fixtures"
+      ]
+    },
+    {
+      "id": "PK-004",
+      "status": "done",
+      "title": "sales_analytics Delta Digest",
+      "wave": 1,
+      "priority": "P1",
+      "owner_agent": "finance",
+      "complexity": 2,
+      "dependencies": ["PK-002"],
+      "outputs": ["sales_analytics-delta.json", "sales_analytics-delta.md"],
+      "acceptance": [
+        "Reports only material changes and anomalies",
+        "Separates missing data from zero values",
+        "Identifies margin, ads, refund and split-SKU anomalies"
+      ]
+    },
+    {
+      "id": "PK-005",
+      "status": "done",
+      "title": "Commitment and Task Tracker",
+      "wave": 1,
+      "priority": "P1",
+      "owner_agent": "operations",
+      "complexity": 3,
+      "dependencies": ["PK-001"],
+      "outputs": ["tracker.sqlite", "open-actions.md"],
+      "acceptance": [
+        "Stores owner, due date, status, source and evidence",
+        "Shows overdue, blocked, awaiting-confirmation and carry-over",
+        "Does not mark a handoff as done without acceptance evidence"
+      ]
+    },
+    {
+      "id": "PK-006",
+      "status": "done",
+      "title": "Stock and Deadline Radar",
+      "wave": 1,
+      "priority": "P1",
+      "owner_agent": "operations",
+      "complexity": 2,
+      "dependencies": ["PK-005"],
+      "outputs": ["alerts.json", "alerts.md"],
+      "acceptance": [
+        "Direct the user overrides outrank spreadsheet values",
+        "OOS positions cannot receive a sales target",
+        "Alerts include owner, deadline and control condition"
+      ]
+    },
+    {
+      "id": "PK-007",
+      "status": "done",
+      "title": "Context Pack Builder",
+      "wave": 1,
+      "priority": "P1",
+      "owner_agent": "knowledge",
+      "complexity": 4,
+      "dependencies": ["PK-002", "PK-003", "PK-004", "PK-005", "PK-006"],
+      "outputs": ["context-pack.json", "context-pack.md"],
+      "acceptance": [
+        "Uses one domain and one agent profile",
+        "Contains no more than ten key facts",
+        "Includes conflicts, missing data, sources and do-not-use list",
+        "Stays within orchestration character budget",
+        "Measures input/output characters and compression ratio"
+      ]
+    },
+    {
+      "id": "PK-008",
+      "status": "done",
+      "title": "Research Snapshot and Source Ranker",
+      "wave": 2,
+      "priority": "P1",
+      "owner_agent": "research",
+      "complexity": 4,
+      "dependencies": ["PK-001", "PK-007"],
+      "outputs": ["snapshots/", "evidence-table.json", "evidence-table.md"],
+      "acceptance": [
+        "Works only from an explicit URL allowlist",
+        "Stores URL, retrieval time, content hash and visible text",
+        "Does not bypass login, CAPTCHA or rate limits",
+        "Ranks primary and fresh sources above secondary sources"
+      ]
+    },
+    {
+      "id": "PK-009",
+      "status": "done",
+      "title": "PPC Stop-Loss Ranker",
+      "wave": 2,
+      "priority": "P1",
+      "owner_agent": "marketing",
+      "complexity": 3,
+      "dependencies": ["PK-003", "PK-004", "PK-006"],
+      "outputs": ["ppc-stoploss.json", "ppc-stoploss.md"],
+      "acceptance": [
+        "Uses economics and weekly sales_analytics analysis",
+        "Respects 7% margin floor and 20% target margin",
+        "Flags OOS, passive ads-off plans, waste spend and high Real ACoS",
+        "Calculates max ACoS and max CPC when CVR is available"
+      ]
+    },
+    {
+      "id": "PK-010",
+      "status": "done",
+      "title": "Message Context Pack",
+      "wave": 2,
+      "priority": "P1",
+      "owner_agent": "communications",
+      "complexity": 2,
+      "dependencies": ["PK-007"],
+      "outputs": ["message-context.json", "message-context.md"],
+      "acceptance": [
+        "Extracts people, SKU/ASIN, dates, amounts and intent from incoming text",
+        "Ranks relevant local context from explicit source files",
+        "Returns missing data instead of pretending context is complete",
+        "Includes business chat response guardrails and never sends messages"
+      ]
+    },
+    {
+      "id": "PK-011",
+      "status": "done",
+      "title": "Commitment Checker",
+      "wave": 2,
+      "priority": "P1",
+      "owner_agent": "communications",
+      "complexity": 3,
+      "dependencies": ["PK-010", "PK-005"],
+      "outputs": ["commitment-check.json", "commitment-check.md"],
+      "acceptance": [
+        "Flags commitments without clear deadline",
+        "Flags money, margin, price, external action and absolute wording risks",
+        "Warns when message context has missing data",
+        "Returns go, go with conditions, or stop and verify before sending"
+      ]
+    },
+    {
+      "id": "PK-012",
+      "status": "done",
+      "title": "Memory Index and Retriever",
+      "wave": 2,
+      "priority": "P1",
+      "owner_agent": "knowledge",
+      "complexity": 4,
+      "dependencies": ["PK-007"],
+      "outputs": ["memory.sqlite", "memory-index.json", "memory-search.json", "memory-search.md"],
+      "acceptance": [
+        "Indexes explicit local Markdown, text, JSON, JSONL and NDJSON sources",
+        "Uses SQLite FTS5 for local retrieval without embedding API",
+        "Returns source path, heading and snippet for each result",
+        "Keeps domain and source type metadata"
+      ]
+    },
+    {
+      "id": "PK-013",
+      "status": "done",
+      "title": "Freshness and Decision Auditor",
+      "wave": 2,
+      "priority": "P1",
+      "owner_agent": "knowledge",
+      "complexity": 3,
+      "dependencies": ["PK-005", "PK-012"],
+      "outputs": ["decision-audit.json", "decision-audit.md"],
+      "acceptance": [
+        "Flags decision sections missing owner, deadline, status or source",
+        "Flags stale dated facts around current stock, ETA and active context markers",
+        "Flags non-Amazon marketplace marketplace mentions in the employment domain",
+        "Avoids false positives for the separate Owned Brand owned-business domain"
+      ]
+    },
+    {
+      "id": "PK-014",
+      "status": "done",
+      "title": "Claims and Control Scanner",
+      "wave": 2,
+      "priority": "P1",
+      "owner_agent": "risk",
+      "complexity": 4,
+      "dependencies": ["PK-012"],
+      "outputs": ["claims-scan.json", "claims-scan.md"],
+      "acceptance": [
+        "Scans explicit local sources for secrets, PII, unsupported claims and marketplace mismatch",
+        "Redacts possible secrets and personal contact data in evidence",
+        "Returns go, go with conditions, stop, or needs-data verdict",
+        "Avoids false positives for Owned Brand when the domain is clearly separate"
+      ]
+    },
+    {
+      "id": "PK-015",
+      "status": "done",
+      "title": "Artifact Validator",
+      "wave": 2,
+      "priority": "P1",
+      "owner_agent": "automation",
+      "complexity": 4,
+      "dependencies": ["PK-001"],
+      "outputs": ["artifact-validation.json", "artifact-validation.md"],
+      "acceptance": [
+        "Checks existence, size and SHA-256 for explicit artifacts",
+        "Validates JSON, JSONL, SQLite integrity and Office ZIP containers",
+        "Returns pass, warn or fail per artifact",
+        "Writes compact JSON and Markdown reports"
+      ]
+    },
+    {
+      "id": "PK-016",
+      "status": "done",
+      "title": "Health Monitor",
+      "wave": 2,
+      "priority": "P1",
+      "owner_agent": "automation",
+      "complexity": 3,
+      "dependencies": ["PK-001"],
+      "outputs": ["health-monitor.json", "health-monitor.md"],
+      "acceptance": [
+        "Checks PrimeKit runtime directory and run log",
+        "Reports failed and warning runs from audit history",
+        "Distinguishes a current failed run from historical warning state",
+        "Returns compact local health report without external actions"
+      ]
+    },
+    {
+      "id": "PK-017",
+      "status": "done",
+      "title": "Listing and Keyword Diff",
+      "wave": 3,
+      "priority": "P2",
+      "owner_agent": "marketing",
+      "complexity": 3,
+      "dependencies": ["PK-009", "PK-014"],
+      "outputs": ["listing-keyword-diff.json", "listing-keyword-diff.md"],
+      "acceptance": [
+        "Compares current and previous listing snapshots from JSON or plain text",
+        "Flags changed title, bullets, description, backend keywords, search terms and claims",
+        "Highlights removed or missing priority keywords without guessing",
+        "Flags strong claims that require evidence check",
+        "Detects possible keyword cannibalization between variants"
+      ]
+    },
+    {
+      "id": "PK-018",
+      "status": "done",
+      "title": "Evidence Pack Builder",
+      "wave": 3,
+      "priority": "P2",
+      "owner_agent": "risk",
+      "complexity": 3,
+      "dependencies": ["PK-014", "PK-015"],
+      "outputs": ["evidence-pack.json", "evidence-pack.md", "evidence-pack.zip"],
+      "acceptance": [
+        "Builds an indexed manifest from explicit local files or folders",
+        "Includes source path, pack path, type, size, modified time and SHA-256",
+        "Adds short text excerpts for readable evidence files",
+        "Creates a ZIP package with manifest and source files",
+        "Performs no external action and does not modify source files"
+      ]
+    },
+    {
+      "id": "PK-019",
+      "status": "done",
+      "title": "Daily Report Composer",
+      "wave": 3,
+      "priority": "P2",
+      "owner_agent": "communications",
+      "complexity": 3,
+      "dependencies": ["PK-010", "PK-011"],
+      "outputs": ["daily-report.json", "daily-report.txt"],
+      "acceptance": [
+        "Reads explicit AI task board/task-log Markdown sources",
+        "Filters entries by requested date and factual status",
+        "Groups work into the accepted brief-report sections",
+        "Produces ready-to-paste English plain text with dash bullets",
+        "Returns warning/needs-data instead of inventing a report when no factual entries exist"
+      ]
+    }
+  ]
+}
+

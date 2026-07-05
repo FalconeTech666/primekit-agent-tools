@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PrimeKit Context Pack",
+  "type": "object",
+  "required": [
+    "pack_id",
+    "created_at",
+    "domain_id",
+    "agent_id",
+    "goal",
+    "character_budget",
+    "facts",
+    "conflicts",
+    "missing_data",
+    "sources",
+    "do_not_use"
+  ],
+  "properties": {
+    "pack_id": {"type": "string", "minLength": 1},
+    "created_at": {"type": "string", "minLength": 1},
+    "domain_id": {"type": "string", "minLength": 1},
+    "agent_id": {"type": "string", "minLength": 1},
+    "goal": {"type": "string", "minLength": 1},
+    "character_budget": {"type": "integer", "minimum": 500},
+    "summary": {"type": "string"},
+    "facts": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {"type": "object"}
+    },
+    "changes": {"type": "array", "items": {"type": "object"}},
+    "conflicts": {"type": "array", "items": {"type": "object"}},
+    "missing_data": {"type": "array", "items": {"type": "string"}},
+    "sources": {"type": "array", "items": {"type": "string"}},
+    "do_not_use": {"type": "array", "items": {"type": "string"}},
+    "rendered_characters": {"type": "integer", "minimum": 0}
+  },
+  "additionalProperties": false
+}
+

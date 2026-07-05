@@ -1,0 +1,216 @@
+{
+  "project": "primekit",
+  "version": "0.3.2",
+  "tools": [
+    {
+      "id": "core.intake-normalizer",
+      "name": "Intake Normalizer",
+      "owner_agent": "automation",
+      "wave": 1,
+      "priority": "P1",
+      "complexity": 3,
+      "estimated_context_reduction": "30-60%",
+      "free_local_only": true,
+      "external_action_allowed": false
+    },
+    {
+      "id": "core.context-pack",
+      "name": "Context Pack Builder",
+      "owner_agent": "knowledge",
+      "wave": 1,
+      "priority": "P1",
+      "complexity": 4,
+      "estimated_context_reduction": "50-80%",
+      "free_local_only": true,
+      "external_action_allowed": false
+    },
+    {
+      "id": "core.freshness-conflict",
+      "name": "Freshness and Conflict Checker",
+      "owner_agent": "knowledge",
+      "wave": 1,
+      "priority": "P1",
+      "complexity": 2,
+      "estimated_context_reduction": "15-35%",
+      "free_local_only": true,
+      "external_action_allowed": false
+    },
+    {
+      "id": "finance.margin-guardrail",
+      "name": "Margin Guardrail and Scenario Engine",
+      "owner_agent": "finance",
+      "wave": 1,
+      "priority": "P1",
+      "complexity": 3,
+      "estimated_context_reduction": "500-1000 tokens per decision",
+      "free_local_only": true,
+      "external_action_allowed": false
+    },
+    {
+      "id": "finance.sales_analytics-delta",
+      "name": "sales_analytics Delta Digest",
+      "owner_agent": "finance",
+      "wave": 1,
+      "priority": "P1",
+      "complexity": 2,
+      "estimated_context_reduction": "800-1500 tokens per weekly review",
+      "free_local_only": true,
+      "external_action_allowed": false
+    },
+    {
+      "id": "marketing.ppc-stoploss",
+      "name": "PPC Stop-Loss Ranker",
+      "owner_agent": "marketing",
+      "wave": 2,
+      "priority": "P1",
+      "complexity": 3,
+      "estimated_context_reduction": "1200-2500 tokens per PPC review",
+      "free_local_only": true,
+      "external_action_allowed": false
+    },
+    {
+      "id": "marketing.listing-keyword-diff",
+      "name": "Listing and Keyword Diff",
+      "owner_agent": "marketing",
+      "wave": 3,
+      "priority": "P2",
+      "complexity": 3,
+      "estimated_context_reduction": "600-1200 tokens per listing review",
+      "free_local_only": true,
+      "external_action_allowed": false
+    },
+    {
+      "id": "research.snapshot-source-ranker",
+      "name": "Research Snapshot and Source Ranker",
+      "owner_agent": "research",
+      "wave": 2,
+      "priority": "P1",
+      "complexity": 4,
+      "estimated_context_reduction": "30-60%",
+      "free_local_only": true,
+      "external_action_allowed": false
+    },
+    {
+      "id": "operations.commitment-tracker",
+      "name": "Commitment and Task Tracker",
+      "owner_agent": "operations",
+      "wave": 1,
+      "priority": "P1",
+      "complexity": 3,
+      "estimated_context_reduction": "20-35%",
+      "free_local_only": true,
+      "external_action_allowed": false
+    },
+    {
+      "id": "operations.stock-deadline-radar",
+      "name": "Stock and Deadline Radar",
+      "owner_agent": "operations",
+      "wave": 1,
+      "priority": "P1",
+      "complexity": 2,
+      "estimated_context_reduction": "15-30%",
+      "free_local_only": true,
+      "external_action_allowed": false
+    },
+    {
+      "id": "automation.artifact-validator",
+      "name": "Artifact Validator",
+      "owner_agent": "automation",
+      "wave": 2,
+      "priority": "P1",
+      "complexity": 4,
+      "estimated_context_reduction": "800-2000 tokens per artifact",
+      "free_local_only": true,
+      "external_action_allowed": false
+    },
+    {
+      "id": "automation.health-monitor",
+      "name": "Health Monitor",
+      "owner_agent": "automation",
+      "wave": 2,
+      "priority": "P1",
+      "complexity": 3,
+      "estimated_context_reduction": "200-600 tokens per health check",
+      "free_local_only": true,
+      "external_action_allowed": false
+    },
+    {
+      "id": "risk.claims-control-scan",
+      "name": "Claims and Control Scanner",
+      "owner_agent": "risk",
+      "wave": 2,
+      "priority": "P1",
+      "complexity": 4,
+      "estimated_context_reduction": "400-1200 tokens per review",
+      "free_local_only": true,
+      "external_action_allowed": false
+    },
+    {
+      "id": "risk.evidence-pack",
+      "name": "Evidence Pack Builder",
+      "owner_agent": "risk",
+      "wave": 3,
+      "priority": "P2",
+      "complexity": 3,
+      "estimated_context_reduction": "300-1000 tokens per case",
+      "free_local_only": true,
+      "external_action_allowed": false
+    },
+    {
+      "id": "communications.message-context",
+      "name": "Message Context Pack",
+      "owner_agent": "communications",
+      "wave": 2,
+      "priority": "P1",
+      "complexity": 2,
+      "estimated_context_reduction": "30-50%",
+      "free_local_only": true,
+      "external_action_allowed": false
+    },
+    {
+      "id": "communications.commitment-check",
+      "name": "Commitment Checker",
+      "owner_agent": "communications",
+      "wave": 2,
+      "priority": "P1",
+      "complexity": 3,
+      "estimated_context_reduction": "15-30%",
+      "free_local_only": true,
+      "external_action_allowed": false
+    },
+    {
+      "id": "communications.daily-report-composer",
+      "name": "Daily Report Composer",
+      "owner_agent": "communications",
+      "wave": 3,
+      "priority": "P2",
+      "complexity": 3,
+      "estimated_context_reduction": "500-1200 tokens per daily report",
+      "free_local_only": true,
+      "external_action_allowed": false
+    },
+    {
+      "id": "knowledge.memory-index",
+      "name": "Memory Index and Retriever",
+      "owner_agent": "knowledge",
+      "wave": 2,
+      "priority": "P1",
+      "complexity": 4,
+      "estimated_context_reduction": "40-70%",
+      "free_local_only": true,
+      "external_action_allowed": false
+    },
+    {
+      "id": "knowledge.decision-auditor",
+      "name": "Freshness and Decision Auditor",
+      "owner_agent": "knowledge",
+      "wave": 2,
+      "priority": "P1",
+      "complexity": 3,
+      "estimated_context_reduction": "15-35%",
+      "free_local_only": true,
+      "external_action_allowed": false
+    }
+  ]
+}
+
